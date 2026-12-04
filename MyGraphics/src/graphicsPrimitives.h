@@ -14,6 +14,10 @@ class GraphicsPrimitives {
 
 public:
   void writePixel(FrameBuffer bbuf, int col, int row, const struct RGB& color);
+
+  template<size_t H, size_t W, size_t N>
+  void drawSprite(FrameBuffer bbuf, int x, int y, const char (&sprite)[H][W], const RGB (&colors)[N]);
+
   void drawLine(FrameBuffer bbuf, int pt0X, int pt0Y, int pt1X, int pt1Y, int thickness, const struct RGB& color);
   void drawTriangle(FrameBuffer bbuf, const Vec2& v1, const Vec2& v2, const Vec2& v3, const struct RGB& color);
   void drawArc(FrameBuffer bbuf,const Vec2& p1, const Vec2& p2, const Vec2& p3, int thickness, const struct RGB& color);
@@ -38,3 +42,33 @@ private:
 uint32_t outOfBoundsPixelCount = 0;
 
 };
+
+// NOTE: We need drawSprite defined here in the header file so the template
+// will link properly.
+//###############################################################
+//  Fill the framebuffer by reading an ASCII array that specifies
+//  the pixel color with a 0-9 digit that indexes into the colors
+//  array.
+//###############################################################
+template<size_t H, size_t W, size_t N>
+void GraphicsPrimitives::drawSprite(FrameBuffer bbuf, int x, int y, 
+                          const char (&sprite)[H][W], const RGB (&colors)[N]) {
+    for (size_t row = 0; row < H; row++) {
+        for (size_t col = 0; col < W - 1; col++) {
+
+            // Decoding the ASCII digits 0-9 so just subtract the digit from "0" to get the offset
+            int index = sprite[row][col] - '0';
+
+            if (index >= 0 && index <= 9 &&
+                index < static_cast<int>(N)) {
+
+                writePixel(
+                    bbuf,
+                    x + static_cast<int>(col),
+                    y + static_cast<int>(H - 1 - row),
+                    colors[index]
+                );
+            }
+        }
+    }
+}
