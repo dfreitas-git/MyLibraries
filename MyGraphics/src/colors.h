@@ -20,6 +20,8 @@ struct palette {
     RGB mmDark         = {20,10,5};
     RGB mmCharred      = {5,4,2};
 
+    RGB gray16         = {16,16,16};
+    RGB gray32         = {32,32,32};
     RGB darkgray       = {64,64,64};
     RGB mediumgray     = {96,96,96};
     RGB gray           = {128,128,128};
@@ -31,6 +33,7 @@ struct palette {
     RGB red            = {255,0,0};
     RGB pixelgamered   = {255,40,40};
 
+    RGB green16        = {0,16,0};
     RGB green32        = {0,32,0};
     RGB mediumgreen    = {0,128,0};
     RGB green          = {0,255,0};
