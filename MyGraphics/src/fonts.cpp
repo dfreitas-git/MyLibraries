@@ -143,12 +143,12 @@ const uint8_t GLYPH_N[7] PROGMEM = {
 };
 const uint8_t GLYPH_O[7] PROGMEM = {
   0b000000,
-  0b111110,
+  0b011100,
   0b100010,
   0b100010,
   0b100010,
   0b100010,
-  0b111110,
+  0b011100,
 };
 const uint8_t GLYPH_P[7] PROGMEM = {
   0b000000,
