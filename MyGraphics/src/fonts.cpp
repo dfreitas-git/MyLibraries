@@ -393,6 +393,25 @@ const uint8_t GLYPH_EQUAL[7] PROGMEM = {
   0b000000,
   0b000000,
 };
+const uint8_t GLYPH_APOST[7] PROGMEM = {
+  0b000000,
+  0b001000,
+  0b001000,
+  0b000000,
+  0b000000,
+  0b000000,
+  0b000000,
+};
+const uint8_t GLYPH_PERIOD[7] PROGMEM = {
+  0b000000,
+  0b000000,
+  0b000000,
+  0b000000,
+  0b000000,
+  0b000000,
+  0b010000,
+};
+
 
 // 7x7 packed for all 95 printable ASCII characters.  If we have not populated a given
 // character, we use nullptr and getGlyph subs in a not-available symbol (Solid box)
@@ -404,14 +423,14 @@ const uint8_t* font6x7[95] = {
     nullptr,       // $
     nullptr,       // %
     nullptr,       // &
-    nullptr,       // '
+    GLYPH_APOST,   // '
     nullptr,       // (
     nullptr,       // )
     nullptr,       // *
     GLYPH_PLUS,    // +
     nullptr,       // ,
     GLYPH_MINUS,   // -
-    nullptr,       // .
+    GLYPH_PERIOD,  // .
     nullptr,       // /
     GLYPH_0,       // 0
     GLYPH_1,       // 1
