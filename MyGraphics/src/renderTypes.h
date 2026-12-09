@@ -3,16 +3,16 @@
 #include <Arduino.h>
 
 // Struct to hold pixel RGB value
-struct RGB {
+struct MyRGB {
     uint8_t r, g, b;
 };
 
-static_assert(sizeof(RGB) == 3,
+static_assert(sizeof(MyRGB) == 3,
               "RGB must be exactly 3 bytes");
 
 
 // More descriptive for the graphics calls which need a framebuffer pointer
-using FrameBuffer = RGB*;
+using FrameBuffer = MyRGB*;
 
 // Struct to hold vertex point
 struct Vec2 {

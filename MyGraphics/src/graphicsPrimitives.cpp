@@ -13,7 +13,7 @@
 //  Write pixel to backBuffer at a given location
 //  We use three bytes per pixel for RGB
 //##################################################
-void GraphicsPrimitives::writePixel(FrameBuffer bbuf, int col, int row, const struct RGB& color) {
+void GraphicsPrimitives::writePixel(FrameBuffer bbuf, int col, int row, const struct MyRGB& color) {
   // Be sure they are in-bounds and not negative
   if ((unsigned)col < COLUMNS && (unsigned)row < ROWS) {
       int idx = (row * COLUMNS + col);
@@ -27,7 +27,7 @@ void GraphicsPrimitives::writePixel(FrameBuffer bbuf, int col, int row, const st
 //##########################################################
 //  Draw line with specified two points, thickness and color
 //##########################################################
-void GraphicsPrimitives::drawLine(FrameBuffer bbuf, int pt0X, int pt0Y, int pt1X, int pt1Y, int thickness, const struct RGB& color) {
+void GraphicsPrimitives::drawLine(FrameBuffer bbuf, int pt0X, int pt0Y, int pt1X, int pt1Y, int thickness, const struct MyRGB& color) {
 
   // A vertical line, can't use y=mx+b
   if(pt0X == pt1X) {
@@ -89,7 +89,7 @@ bool GraphicsPrimitives::pointInTriangle(const Vec2& p, const Vec2& v1, const Ve
 }
 
 
-void GraphicsPrimitives::drawTriangle(FrameBuffer bbuf, const Vec2& v1, const Vec2& v2, const Vec2& v3, const struct RGB& color) {
+void GraphicsPrimitives::drawTriangle(FrameBuffer bbuf, const Vec2& v1, const Vec2& v2, const Vec2& v3, const struct MyRGB& color) {
 
   // Only scan a rectangle as large as the extents of the triangle
   int minX, maxX, minY, maxY;
@@ -133,7 +133,7 @@ bool GraphicsPrimitives::angleBetweenCCW(float a, float b, float c) {
 }
 
 // Write the arc's pixels to the framebuffer
-void GraphicsPrimitives::writeArcPixels(FrameBuffer bbuf, int cx, int cy, int r, float theta, int thickness, RGB color) {
+void GraphicsPrimitives::writeArcPixels(FrameBuffer bbuf, int cx, int cy, int r, float theta, int thickness, MyRGB color) {
 
   int half = thickness / 2;
   float ca = cosf(theta);
@@ -146,7 +146,7 @@ void GraphicsPrimitives::writeArcPixels(FrameBuffer bbuf, int cx, int cy, int r,
   }
 }
 
-void GraphicsPrimitives::drawArc(FrameBuffer bbuf,const Vec2& p1, const Vec2& p2, const Vec2& p3, int thickness, const struct RGB& color) {
+void GraphicsPrimitives::drawArc(FrameBuffer bbuf,const Vec2& p1, const Vec2& p2, const Vec2& p3, int thickness, const struct MyRGB& color) {
 
   // Get the extents of the points to use for scanning later
   int minX, maxX, minY, maxY;
@@ -225,7 +225,7 @@ void GraphicsPrimitives::drawTexturedRect(
     int centerX, int centerY,
     int width, int height,
     int rotate,
-    const RGB* pixels)
+    const MyRGB* pixels)
 {
     // Assumes "rotate" is specified in degrees so we need to convert to radians
        
@@ -276,7 +276,7 @@ void GraphicsPrimitives::drawTexturedRect(
 //####################################################################
 //  Draw filled rect with specified  ll/ur points, rotation and color
 //####################################################################
-void GraphicsPrimitives::drawRect(FrameBuffer bbuf, int llX, int llY, int urX, int urY, int rotate, const struct RGB& color) {
+void GraphicsPrimitives::drawRect(FrameBuffer bbuf, int llX, int llY, int urX, int urY, int rotate, const struct MyRGB& color) {
   // In case they mixed up ll/ur
   if(llX > urX) {
     int tmpX = llX;
@@ -296,7 +296,7 @@ void GraphicsPrimitives::drawRect(FrameBuffer bbuf, int llX, int llY, int urX, i
 //  angle (in degrees) and color.  Be sure to specify the points 
 //  in clockwise order
 //################################################################
-void GraphicsPrimitives::drawQuad(FrameBuffer bbuf, int pt0X, int pt0Y, int pt1X, int pt1Y, int pt2X, int pt2Y, int pt3X, int pt3Y, int rotate, const struct RGB& color) {
+void GraphicsPrimitives::drawQuad(FrameBuffer bbuf, int pt0X, int pt0Y, int pt1X, int pt1Y, int pt2X, int pt2Y, int pt3X, int pt3Y, int rotate, const struct MyRGB& color) {
 
   // Store in array so we can iterate during transform
   int points[8] = {pt0X, pt0Y, pt1X, pt1Y, pt2X, pt2Y, pt3X, pt3Y};
@@ -333,7 +333,7 @@ void GraphicsPrimitives::drawQuad(FrameBuffer bbuf, int pt0X, int pt0Y, int pt1X
 //  Draw filled diamond to the backbuffer at a given 
 // center, with a given minior/major extents and given color
 //###########################################################
-void GraphicsPrimitives::drawDiamond(FrameBuffer bbuf,int centerX, int centerY, int extentX, int extentY, const struct RGB& color) {
+void GraphicsPrimitives::drawDiamond(FrameBuffer bbuf,int centerX, int centerY, int extentX, int extentY, const struct MyRGB& color) {
   int plusMinus;
   int leftX = centerX - extentX;
   int leftY = centerY;
@@ -365,7 +365,7 @@ void GraphicsPrimitives::drawDiamond(FrameBuffer bbuf,int centerX, int centerY, 
 // ellipses (specify in degrees)
 //###########################################################
 
-void GraphicsPrimitives::drawEllipse(FrameBuffer bbuf, int centerX, int centerY, int radiusX, int radiusY, float rotateDeg, const struct RGB& color) {
+void GraphicsPrimitives::drawEllipse(FrameBuffer bbuf, int centerX, int centerY, int radiusX, int radiusY, float rotateDeg, const struct MyRGB& color) {
     // ---- Precompute rotation ----
     float theta = rotateDeg * 3.14159265f / 180.0f;
     float cosT  = cosf(theta);
@@ -440,7 +440,7 @@ void GraphicsPrimitives::drawEllipse(FrameBuffer bbuf, int centerX, int centerY,
 //  Draw filled circle into the backbuffer at a given 
 // center, with a given radius, and given color
 //####################################################
-void GraphicsPrimitives::drawCircle(FrameBuffer bbuf, int centerX, int centerY, int radius, const struct RGB& color) {
+void GraphicsPrimitives::drawCircle(FrameBuffer bbuf, int centerX, int centerY, int radius, const struct MyRGB& color) {
   int plusMinus;
 
   // circle is symetric so all we need to do is compute +/- Y and fill in the 
@@ -457,7 +457,7 @@ void GraphicsPrimitives::drawCircle(FrameBuffer bbuf, int centerX, int centerY, 
 //  Draw single characters  Read fonts from graphicsFunctions.h
 //  Letters are 6x7 caps (6-columns, 7 rows).
 //##############################################################
-void GraphicsPrimitives::drawChar(FrameBuffer bbuf, char c, int x, int y, RGB fg, RGB bg) {
+void GraphicsPrimitives::drawChar(FrameBuffer bbuf, char c, int x, int y, MyRGB fg, MyRGB bg) {
   const uint8_t* glyph = getGlyph(c);
 
   for(int row = 0; row < 7; row++) {
@@ -476,7 +476,7 @@ void GraphicsPrimitives::drawChar(FrameBuffer bbuf, char c, int x, int y, RGB fg
 //##############################################################
 //  Draw strings. 
 //##############################################################
-void GraphicsPrimitives::drawString(FrameBuffer bbuf, const char* s, int x, int y, RGB fg, RGB bg) {
+void GraphicsPrimitives::drawString(FrameBuffer bbuf, const char* s, int x, int y, MyRGB fg, MyRGB bg) {
   while(*s) {
     drawChar(bbuf, *s, x, y, fg, bg);
     x += 6;  // 6px glyph (spacing is built into character on top/right edges)
@@ -506,7 +506,7 @@ void GraphicsPrimitives::drawDiagonalBands(
     int numBands,
     int halfWidth,
     int drawToRow,
-    const RGB& color)
+    const MyRGB& color)
 {
     for (int row = 0; row < drawToRow; ++row) {
 

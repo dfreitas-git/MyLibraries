@@ -21,7 +21,7 @@ float GraphicsAnimations::lerp(float a, float b, float f) {
 
 // linear interpolation to transition from one color to another.  Pass two RGB color structs, load the "out" struct with the interpolated colors.
 // f is the interpolation point (between 0.0 and 1.0)
-void GraphicsAnimations::lerpColor(RGB& out, RGB& a, RGB& b, float f) {
+void GraphicsAnimations::lerpColor(MyRGB& out, MyRGB& a, MyRGB& b, float f) {
      out.r = a.r + f * (b.r - a.r);
      out.g = a.g + f * (b.g - a.g);
      out.b = a.b + f * (b.b - a.b);
@@ -338,9 +338,9 @@ void GraphicsAnimations::checker(FrameBuffer bbuf, const CheckerBoardSettings& s
   uint32_t elapsed = millis();
 
   // Change the color based on the pose parameters
-  RGB color;
-  RGB color1 = {64,0,0};
-  RGB color2 = {0,64,0};
+  MyRGB color;
+  MyRGB color1 = {64,0,0};
+  MyRGB color2 = {0,64,0};
   lerpColor(color, color1, color2, float(settings.colorIndex/100.0));
 
   // Now map the color based on the position
@@ -350,7 +350,7 @@ void GraphicsAnimations::checker(FrameBuffer bbuf, const CheckerBoardSettings& s
       // shift by n (where n is 1,2,3,4) so we "coarseify" the xor to happen across multiple row/col bands
       uint8_t coarseify = settings.squareScaler;
       bool fg = ((row >> coarseify) ^ (col >> coarseify)) & 1;
-      RGB curColor;
+      MyRGB curColor;
       if(fg) {
         curColor = color;
       } else { 
@@ -374,7 +374,7 @@ void GraphicsAnimations::spiralD(FrameBuffer bbuf) {
   static int fg0ColorIndex = 0;
   static int fg1ColorIndex = 1;
 
-  RGB bgColor = {0,0,0};
+  MyRGB bgColor = {0,0,0};
   int colorArrLen = sizeof(spiralColors) / sizeof(spiralColors[0]);
 
   // color change period

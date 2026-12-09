@@ -62,6 +62,6 @@ class GraphicsAnimations {
     bool superStarActive = false;
 
     float lerp(float a, float b, float f);
-    void  lerpColor(RGB& out, RGB& a, RGB& b, float f);
+    void  lerpColor(MyRGB& out, MyRGB& a, MyRGB& b, float f);
     float clamp(float val, float minVal, float maxVal);
 };

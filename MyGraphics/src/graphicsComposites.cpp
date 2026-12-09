@@ -8,7 +8,7 @@
 //  Draw Eyeball
 // "move" uses an enum CENTER/LEFT/RIGHT/UP/DOWN 
 //########################################
-void GraphicsComposites::drawEyeball(FrameBuffer bbuf, int centerX, int centerY, int radius, const struct RGB& eyeColor, const struct RGB& bgColor, const struct RGB& fgColor, int move ) {
+void GraphicsComposites::drawEyeball(FrameBuffer bbuf, int centerX, int centerY, int radius, const struct MyRGB& eyeColor, const struct MyRGB& bgColor, const struct MyRGB& fgColor, int move ) {
 
   int dX,dY;
   if(move == CENTER) { dX=0; dY = 0;}
@@ -29,7 +29,7 @@ void GraphicsComposites::drawEyeball(FrameBuffer bbuf, int centerX, int centerY,
 //######################
 //  Draw Pacman 
 //######################
-void GraphicsComposites::drawPacman(FrameBuffer bbuf,int centerX, int centerY, const struct RGB& bodyColor, const struct RGB& bgColor, bool mouthOpen) {
+void GraphicsComposites::drawPacman(FrameBuffer bbuf,int centerX, int centerY, const struct MyRGB& bodyColor, const struct MyRGB& bgColor, bool mouthOpen) {
 
   // head
   gPrim.drawCircle(bbuf,centerX,centerY,11,bodyColor);
@@ -54,7 +54,7 @@ void GraphicsComposites::drawPacman(FrameBuffer bbuf,int centerX, int centerY, c
 // campfire
 void GraphicsComposites::drawCampfire(FrameBuffer bbuf,int centerX, int centerY) {
   palette c;
-  RGB flames[] = {c.red,c.yellow};
+  MyRGB flames[] = {c.red,c.yellow};
   gPrim.drawTriangle(bbuf,{centerX-15,centerY},{centerX-12,random(5,10)},{centerX-9,centerY},flames[random(2)]);
   gPrim.drawTriangle(bbuf,{centerX-9,centerY},{centerX-6,random(5,10)},{centerX-3,centerY},flames[random(2)]);
   gPrim.drawTriangle(bbuf,{centerX-3,centerY},{centerX,random(5,10)},{centerX+3,centerY},flames[random(2)]);

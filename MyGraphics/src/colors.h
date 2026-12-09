@@ -10,58 +10,58 @@
 
 // Struct to hold the color definitions
 struct palette { 
-    RGB black          = {0,0,0};
-    RGB white          = {255,255,255};
-    RGB darkbrown      = {74,51,0};
-    RGB brown          = {120,83,4};
-    RGB lightbrown     = {168,118,10};
-    RGB mmGolden       = {255,190,90};
-    RGB mmToasted      = {160,80,30};
-    RGB mmDark         = {20,10,5};
-    RGB mmCharred      = {5,4,2};
+    MyRGB black          = {0,0,0};
+    MyRGB white          = {255,255,255};
+    MyRGB darkbrown      = {74,51,0};
+    MyRGB brown          = {120,83,4};
+    MyRGB lightbrown     = {168,118,10};
+    MyRGB mmGolden       = {255,190,90};
+    MyRGB mmToasted      = {160,80,30};
+    MyRGB mmDark         = {20,10,5};
+    MyRGB mmCharred      = {5,4,2};
 
-    RGB gray16         = {16,16,16};
-    RGB gray32         = {32,32,32};
-    RGB darkgray       = {64,64,64};
-    RGB mediumgray     = {96,96,96};
-    RGB gray           = {128,128,128};
-    RGB lightgray      = {192,192,192};
+    MyRGB gray16         = {16,16,16};
+    MyRGB gray32         = {32,32,32};
+    MyRGB darkgray       = {64,64,64};
+    MyRGB mediumgray     = {96,96,96};
+    MyRGB gray           = {128,128,128};
+    MyRGB lightgray      = {192,192,192};
 
-    RGB red32          = {32,0,0};
-    RGB darkred        = {64,0,0};
-    RGB meduimred      = {128,0,0};
-    RGB red            = {255,0,0};
-    RGB pixelgamered   = {255,40,40};
+    MyRGB red32          = {32,0,0};
+    MyRGB darkred        = {64,0,0};
+    MyRGB meduimred      = {128,0,0};
+    MyRGB red            = {255,0,0};
+    MyRGB pixelgamered   = {255,40,40};
 
-    RGB green16        = {0,16,0};
-    RGB green32        = {0,32,0};
-    RGB mediumgreen    = {0,128,0};
-    RGB green          = {0,255,0};
-    RGB olivegreen     = {64,80,0};
-    RGB darkgreen      = {0,64,0};
-    RGB limegreen      = {64,102,0};
-    RGB pixelgamegreen = {40,255,60};
+    MyRGB green16        = {0,16,0};
+    MyRGB green32        = {0,32,0};
+    MyRGB mediumgreen    = {0,128,0};
+    MyRGB green          = {0,255,0};
+    MyRGB olivegreen     = {64,80,0};
+    MyRGB darkgreen      = {0,64,0};
+    MyRGB limegreen      = {64,102,0};
+    MyRGB pixelgamegreen = {40,255,60};
 
-    RGB blue32         = {0,0,32};
-    RGB darkblue       = {0,0,64};
-    RGB mediumblue     = {0,0,128};
-    RGB blue           = {0,0,255};
-    RGB flameblue      = {64,64,255};
-    RGB pixelgameblue  = {30,110,255};
-    RGB pixelscoreblue = {60,160,255};
+    MyRGB blue32         = {0,0,32};
+    MyRGB darkblue       = {0,0,64};
+    MyRGB mediumblue     = {0,0,128};
+    MyRGB blue           = {0,0,255};
+    MyRGB flameblue      = {64,64,255};
+    MyRGB pixelgameblue  = {30,110,255};
+    MyRGB pixelscoreblue = {60,160,255};
 
-    RGB yellow32       = {32,18,0};
-    RGB darkyellow     = {64,37,0};
-    RGB yellow         = {255,150,0};
-    RGB mediumyellow   = {128,75,0};
+    MyRGB yellow32       = {32,18,0};
+    MyRGB darkyellow     = {64,37,0};
+    MyRGB yellow         = {255,150,0};
+    MyRGB mediumyellow   = {128,75,0};
 
-    RGB orange         = {255,159,0};
-    RGB pink           = {255,192,203}; 
-    RGB salmon         = {255,70,50}; 
-    RGB purple         = {128,0,128};
+    MyRGB orange         = {255,159,0};
+    MyRGB pink           = {255,192,203}; 
+    MyRGB salmon         = {255,70,50}; 
+    MyRGB purple         = {128,0,128};
 };
 
-constexpr RGB spiralColors[] = {
+constexpr MyRGB spiralColors[] = {
                 {255,0,0},
                 {0,255,0},
                 {0,0,255},
@@ -70,7 +70,7 @@ constexpr RGB spiralColors[] = {
 
 // Set up some pre-determined colors to cycle between for the checkerboard animation
 // 2/7/2026 - Changed to black every other square for better contrast
-constexpr RGB contrastColors[] = {
+constexpr MyRGB contrastColors[] = {
                 {235,0,0},
                 {0,0,0},
                 //{0,235,0},
@@ -92,7 +92,7 @@ constexpr RGB contrastColors[] = {
               };
 
 
-constexpr RGB checkerBoardColors[] = {
+constexpr MyRGB checkerBoardColors[] = {
                 {64,0,0},
                 {0,64,0},
                 {0,0,64},
